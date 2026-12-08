@@ -6,6 +6,7 @@ from db import listar
 from mantenimientos import registrar_rutas
 from agenda import registrar_agenda
 from citas import registrar_citas
+from reportes import registrar_reportes
 import secrets
 
 
@@ -16,6 +17,7 @@ def crear_app(parametros):
     registrar_rutas(app)
     registrar_agenda(app)
     registrar_citas(app)
+    registrar_reportes(app)
 
     @app.route('/')
     def inicio():

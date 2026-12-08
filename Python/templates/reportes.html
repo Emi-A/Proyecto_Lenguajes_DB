@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Reportes | FreshSeat{% endblock %}
+{% block content %}
+<style>
+.report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:20px}.report-grid .panel{min-width:0}.report-wide{margin-bottom:20px}.report-bar{display:grid;grid-template-columns:minmax(90px,1fr) 2fr 40px;gap:10px;align-items:center;margin:12px 0;font-size:13px}.report-track{height:12px;border-radius:8px;background:#e6eee9;overflow:hidden}.report-fill{display:block;height:100%;background:#38785a;border-radius:8px}.report-count{text-align:right;font-weight:600}.report-tools{display:flex;gap:8px;flex-wrap:wrap}.report-tools form{margin:0}@media(max-width:1000px){.report-grid{grid-template-columns:1fr}}@media print{body{display:block;background:white}.sidebar,main>header,.report-tools{display:none}.content{padding:0;max-width:none}.report-grid{display:block}.panel,.metric{break-inside:avoid;margin-bottom:14px}.report-fill{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+<div class="eyebrow">FRESHSEAT / REPORTES</div>
+<div class="panel-head"><div><h1>Reportes y estadísticas</h1><p class="muted">Folio #{{ folio }} · Datos históricos disponibles en Oracle.</p></div><div class="report-tools"><a class="btn" href="{{ url_for('reportes') }}">Actualizar</a><button class="btn primary" type="button" onclick="window.print()">Imprimir / PDF</button></div></div>
+<section class="metrics">
+<div class="metric"><span>Total de citas (todos los estados)</span><strong>{{ total_citas }}</strong></div>
+<div class="metric"><span>Citas completadas</span><strong>{{ total_completadas }}</strong></div>
+<div class="metric"><span>Valor de citas completadas</span><strong>₡{{ '{:,.2f}'.format(total_ingresos) }}</strong></div>
+</section>
+<div class="report-grid">
+<section class="panel"><h2>Citas por estado</h2><p class="note">Incluye todos los estados del catálogo.</p>{% for r in estados %}<div class="report-bar"><span>{{ r[1] }}</span><div class="report-track"><span class="report-fill" style="width:{{ 100*r[2]/max_estados }}%"></span></div><span class="report-count">{{ r[2] }}</span></div>{% else %}<p class="note">Sin estados registrados.</p>{% endfor %}</section>
+<section class="panel"><h2>Servicios más solicitados</h2><p class="note">Cantidad de reservaciones por servicio.</p>{% for r in servicios %}<div class="report-bar"><span>{{ r[1] }}{% if r[2]!='S' %} (inactivo){% endif %}</span><div class="report-track"><span class="report-fill" style="width:{{ 100*r[3]/max_servicios }}%"></span></div><span class="report-count">{{ r[3] }}</span></div>{% else %}<p class="note">Sin servicios registrados.</p>{% endfor %}</section>
+</div>
+{% macro tabla(titulo, columnas, filas, tipo) %}
+<section class="panel report-wide"><div class="panel-head"><h2>{{ titulo }}</h2><span class="chip">{{ filas|length }} registros</span></div><div class="table-wrap"><table><thead><tr>{% for c in columnas %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead><tbody>{% for r in filas %}<tr>{% for v in r %}<td>{% if tipo=='ingresos' and loop.index0==2 %}₡{{ '{:,.2f}'.format(v) }}{% elif tipo=='servicios' and loop.index0==2 %}<span class="status {{ 'active' if v=='S' else 'inactive' }}">{{ 'Activo' if v=='S' else 'Inactivo' }}</span>{% else %}{{ v }}{% endif %}</td>{% endfor %}</tr>{% else %}<tr><td colspan="{{ columnas|length }}">{{ 'Todavía no hay citas completadas.' if tipo=='ingresos' else 'Sin registros.' }}</td></tr>{% endfor %}</tbody></table></div></section>
+{% endmacro %}
+{{ tabla('Ingresos mensuales',['Período','Citas completadas','Valor total'],ingresos,'ingresos') }}
+{{ tabla('Servicios más solicitados',['ID','Servicio','Estado','Citas'],servicios,'servicios') }}
+<div class="report-grid">
+{{ tabla('Citas por trabajador',['ID','Trabajador','Citas'],trabajadores,'trabajadores') }}
+{{ tabla('Reservaciones por cliente',['ID','Cliente','Citas'],clientes,'clientes') }}
+</div>
+{{ tabla('Citas agrupadas por estado',['ID','Estado','Citas'],estados,'estados') }}
+<p class="note">Los resultados provienen de los cinco procedimientos SP_REPORTE_* y el folio de SEQ_REPORTE_FRESHSEAT, a través de SP_GENERAR_FOLIO_REPORTE. El valor de citas completadas no constituye un registro de pagos. Cada actualización genera un nuevo folio; no se modifican citas ni se guardan reportes en una tabla.</p>
+{% endblock %}
