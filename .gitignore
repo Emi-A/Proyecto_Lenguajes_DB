@@ -18,3 +18,4 @@ Wallet_*.zip
 *.jks
 tnsnames.ora
 sqlnet.ora
+wallet/

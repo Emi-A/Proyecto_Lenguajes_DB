@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Editar' if identificador is not none else 'Registrar' }} {{ modulo.singular }} · FreshSeat{% endblock %}
+{% block content %}
+<div class="eyebrow">FRESHSEAT / {{ modulo.titulo|upper }}</div>
+<h1>{{ 'Editar' if identificador is not none else 'Registrar' }} {{ modulo.singular }}</h1><p class="muted">{{ 'Actualizá los datos del registro.' if identificador is not none else 'Completá los datos del nuevo registro.' }}</p>
+<section class="panel form-panel"><form method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><div class="form-grid">
+{% for clave, etiqueta, limite, requerido, tipo in modulo.campos %}<label>{{ etiqueta }}{% if requerido %} *{% endif %}<input name="{{ clave }}" type="{{ tipo }}" value="{{ datos.get(clave,'') }}" {% if requerido %}required{% endif %} {% if tipo != 'number' %}maxlength="{{ limite }}"{% elif clave == 'duracion' %}min="1" max="999" step="1"{% else %}min="0" max="99999999.99" step="0.01"{% endif %}></label>{% endfor %}
+</div><p class="note">* Campos obligatorios.</p><div class="actions"><button class="btn primary" type="submit">Guardar {{ modulo.singular }}</button><a class="btn" href="{{ url_for(nombre) }}">Cancelar</a></div></form></section>
+{% endblock %}

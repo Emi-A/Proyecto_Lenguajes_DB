@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}{{ modulo.titulo }} · FreshSeat{% endblock %}
+{% block content %}
+<div class="eyebrow">FRESHSEAT / MANTENIMIENTOS</div>
+<div class="panel-head"><div><h1>{{ modulo.titulo }}</h1><p class="muted">{{ filas|length }} registros · {{ filas|selectattr('5','equalto','S')|list|length }} activos</p></div><a class="btn primary" href="{{ url_for('nuevo', nombre=nombre) }}">+ Nuevo {{ modulo.singular }}</a></div>
+<section class="panel"><div class="panel-head"><h2>Listado</h2><input id="filtro" type="search" placeholder="Buscar registro…" aria-label="Buscar registro"></div>
+<div class="table-wrap"><table id="registros"><thead><tr>{% for columna in modulo.columnas %}<th>{{ columna }}</th>{% endfor %}<th>Acciones</th></tr></thead><tbody>
+{% for fila in filas %}<tr>{% for valor in fila[:-1] %}<td>{% if nombre == 'servicios' and loop.index0 == 4 %}₡{{ '{:,.2f}'.format(valor) }}{% else %}{{ '—' if valor is none else valor }}{% endif %}</td>{% endfor %}<td><span class="status {{ 'active' if fila[-1]=='S' else 'inactive' }}">{{ 'Activo' if fila[-1]=='S' else 'Inactivo' }}</span></td><td><div class="actions"><a class="btn small" href="{{ url_for('editar', nombre=nombre, identificador=fila[0]) }}">Editar</a>{% if fila[-1]=='S' %}<form method="post" action="{{ url_for('desactivar', nombre=nombre, identificador=fila[0]) }}" data-confirm="¿Desactivar este registro? Se conservará su información histórica."><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small danger" type="submit">Desactivar</button></form>{% endif %}</div></td></tr>
+{% else %}<tr><td colspan="{{ modulo.columnas|length+1 }}">Sin registros.</td></tr>{% endfor %}</tbody></table></div></section>
+<p class="note">La eliminación es lógica: se conserva el registro y cambia su estado a inactivo.</p>
+{% endblock %}
