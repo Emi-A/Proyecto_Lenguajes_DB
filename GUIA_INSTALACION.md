@@ -15,9 +15,11 @@ El proyecto utiliza:
 - PL/SQL para implementar procedimientos almacenados y funciones.
 - Python para establecer la conexión y ejecutar objetos PL/SQL.
 - GitHub para compartir y mantener el código del equipo.
+- Flask para el desarrollo de la aplicación web.
+- HTML y CSS para el diseño de la interfaz gráfica.
 
-Este repositorio contiene los componentes desarrollados para el
-Avance 2 del proyecto del curso Lenguajes de Bases de Datos.
+Este repositorio contiene los componentes desarrollados durante el Avance 2
+y la entrega final del proyecto del curso Lenguajes de Bases de Datos.
 
 ---
 
@@ -32,9 +34,10 @@ Cada integrante debe:
 1. Tener acceso a una base de datos Oracle.
 2. Crear las tablas del proyecto.
 3. Insertar los datos iniciales.
-4. Crear los procedimientos, funciones y vistas PL/SQL.
+4. Crear los procedimientos, funciones, vistas, paquetes, triggers y secuencias del proyecto.
 5. Configurar su propia conexión desde Python.
 6. Verificar que los objetos se hayan instalado correctamente.
+7. Ejecutar la aplicación web y comprobar su funcionamiento.
 
 Los nombres de las tablas y de los objetos PL/SQL deben mantenerse
 iguales para garantizar la compatibilidad entre los integrantes.
@@ -53,8 +56,8 @@ Para instalar el proyecto se necesita:
 
 - Acceso a una base de datos Oracle.
 - Oracle SQL Developer.
-- Un usuario Oracle con permisos para crear tablas,
-  procedimientos, funciones y vistas.
+- Un usuario Oracle con permisos para crear tablas, procedimientos,
+  funciones, vistas, paquetes, triggers y secuencias.
 - Los archivos SQL disponibles en la carpeta `Scripts`.
 
 Si se utiliza Oracle Autonomous Database, también será necesario
@@ -92,8 +95,33 @@ Ejecutar los archivos de la carpeta `Scripts` en el siguiente orden:
      actualizar y cancelar citas.
    - Incluye validaciones de disponibilidad, cambios de estado,
      registro del historial y una vista de detalles.
+     
+8. `04_bloque3_asignaciones.sql`
+   - Complementa la administración de servicios asignados a trabajadores.
+    
+9. `05_bloque4_citas.sql`
+   - Complementa los procedimientos relacionados con la gestión de citas.
+    
+10. `06_bloque5_vistas.sql`
+    - Crea las vistas de consulta del sistema.
+    
+11. `07_bloque6_funciones.sql`
+    - Crea las funciones de consulta, cálculo y validación.
+    
+12. `08_bloque7_cursores_secuencia.sql`
+    - Implementa los procedimientos de reportes, cursores y la secuencia para generar folios.
+    
+13. `10_paquetes.sql`
+    - Crea los 10 paquetes PL/SQL y sus respectivos cuerpos.
+    
+14. `persona2_triggers_crud.sql`
+    - Crea los 5 triggers y complementa el mantenimiento de estados e historial de citas.
+   
+Los archivos deben ejecutarse en el orden indicado utilizando
+la opción Ejecutar Script (F5) de Oracle SQL Developer.
 
-Los siete archivos deben ejecutarse en el orden indicado.
+Es importante verificar que cada archivo se ejecute
+correctamente antes de continuar con el siguiente.
 
 ### 3.3 Consideraciones importantes
 
@@ -133,7 +161,7 @@ El repositorio se organiza de la siguiente manera:
   - Contiene los archivos SQL y PL/SQL del proyecto.
 
 - `Python/`
-  - Contiene el programa de conexión con Oracle.
+  - Contiene la aplicación web, la conexión con Oracle y los módulos de mantenimiento, citas y reportes.
 
 - `requirements.txt`
   - Contiene las dependencias necesarias para Python.
@@ -152,8 +180,11 @@ El repositorio se organiza de la siguiente manera:
 
 Instalar Python en la computadora donde se ejecutará el programa.
 
-Se recomienda utilizar un entorno virtual para mantener las
-dependencias del proyecto separadas de otras instalaciones.
+Para verificar que Python se encuentra instalado correctamente, ejecutar:
+
+```powershell
+python --version
+```
 
 ### 5.2 Crear el entorno virtual
 
@@ -265,6 +296,50 @@ entre Python y Oracle.
 Los demás procedimientos PL/SQL pueden ejecutarse y
 verificarse desde Oracle SQL Developer.
 
+### 7.1 Ejecutar la aplicación web
+
+Una vez instalados los objetos de Oracle y las dependencias de Python,
+abrir una terminal en la carpeta principal del proyecto.
+
+Ejecutar el siguiente comando:
+
+```powershell
+.\.venv\Scripts\python.exe .\Python\app.py
+```
+
+La aplicación solicitará los datos de conexión a Oracle:
+
+1. Usuario de Oracle.
+2. Servicio o DSN.
+3. Uso de wallet.
+4. Contraseña de Oracle.
+5. Ruta de la carpeta del wallet, cuando corresponda.
+6. Contraseña del wallet, cuando corresponda.
+
+Si la conexión es exitosa, Flask iniciará la aplicación web.
+
+### 7.2 Acceder a la interfaz gráfica
+
+Abrir un navegador e ingresar a la siguiente dirección:
+
+http://127.0.0.1:5000
+
+Desde la interfaz gráfica se podrá acceder a los siguientes módulos:
+
+- Resumen general.
+- Clientes.
+- Servicios.
+- Estados de cita.
+- Trabajadores.
+- Horarios.
+- Asignaciones.
+- Citas.
+- Historial.
+- Reportes.
+
+La terminal debe permanecer abierta mientras se utiliza la aplicación.
+
+Para detener la aplicación, presionar Ctrl + C en la terminal.
 ---
 
 ## 8. Verificación de los módulos PL/SQL
@@ -366,13 +441,39 @@ puede ejecutarse la siguiente consulta en SQL Developer:
 ```sql
 SELECT object_name, object_type, status
 FROM user_objects
-WHERE object_type IN ('PROCEDURE', 'FUNCTION', 'VIEW')
+WHERE object_type IN (
+    'PROCEDURE',
+    'FUNCTION',
+    'VIEW',
+    'PACKAGE',
+    'PACKAGE BODY',
+    'TRIGGER',
+    'SEQUENCE'
+)
 ORDER BY object_type, object_name;
 ```
 
-Los procedimientos, funciones y vistas instalados
-correctamente deben aparecer con estado `VALID`.
+Los objetos instalados correctamente deben aparecer con estado `VALID`.
 
+### 8.5 Pruebas de la entrega final
+
+Una vez instalados todos los objetos de la base de datos,
+ejecutar los siguientes archivos desde Oracle SQL Developer:
+
+1. `06_bloque5_pruebas.sql`
+   - Permite comprobar el funcionamiento de las vistas.
+     
+2. `07_bloque6_pruebas.sql`
+   - Permite comprobar las funciones de consulta, cálculo y validación.
+     
+3. `08_bloque7_pruebas.sql`
+   - Permite comprobar los reportes y la generación de folios.
+     
+4. `09_bloque9_inventario.sql`
+   - Permite consultar las estructuras de la base de datos y su estado de compilación.
+
+También se verificó la conexión con Oracle, la ejecución de la aplicación web
+y el mantenimiento de clientes.
 ---
 
 ## 9. Seguridad
@@ -429,6 +530,25 @@ Verificar que se hayan ejecutado en el orden indicado.
 No repetir los scripts de creación y carga inicial
 sobre una base que ya contiene información que se desea conservar.
 
+### 10.5 Error al ejecutar la aplicación web
+
+Verificar:
+
+- Que Python esté instalado correctamente.
+- Que la terminal esté ubicada en la carpeta principal del proyecto.
+- Que el entorno virtual haya sido creado.
+- Que las dependencias de requirements.txt estén instaladas.
+- Que la conexión con Oracle sea correcta.
+- Que los objetos PL/SQL estén compilados correctamente.
+
+### 10.6 No se puede acceder a la interfaz gráfica
+
+Verificar:
+
+- Que la aplicación se encuentre en ejecución.
+- Que la terminal permanezca abierta.
+- Que se esté utilizando la dirección http://127.0.0.1:5000.
+- Que el puerto 5000 no esté siendo utilizado por otra aplicación.
 ---
 
 ## 11. Trabajo colaborativo
@@ -466,6 +586,35 @@ Para este avance se cuenta con:
 - Programa Python con conexión configurable a Oracle.
 - Repositorio GitHub con el código desarrollado por el equipo.
 - Verificaciones de compilación y pruebas funcionales realizadas.
+
+---
+
+## 13. Resumen de la entrega final
+
+Para la entrega final se complementaron las funcionalidades desarrolladas durante el segundo avance.
+
+El proyecto cuenta con las siguientes estructuras:
+
+| Estructura | Cantidad |
+| --- | ---: |
+| Tablas | 8 |
+| Procedimientos almacenados | 43 |
+| Funciones | 15 |
+| Vistas | 10 |
+| Paquetes | 10 |
+| Cuerpos de paquetes | 10 |
+| Triggers | 5 |
+| Secuencias propias del proyecto | 1 |
+
+También se incorporaron:
+
+- Cursores para consultas y reportes.
+- Interfaz gráfica desarrollada con Flask.
+- Mantenimiento de las ocho tablas del sistema.
+- Reportes y gráficos estadísticos.
+- Diccionario de datos actualizado.
+- Pruebas de funcionamiento.
+- Guía de instalación actualizada.
 
 Cada integrante puede instalar los componentes del proyecto
 en su propia base Oracle siguiendo las instrucciones de esta guía.
