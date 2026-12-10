@@ -83,4 +83,4 @@ def registrar_citas(app):
         filas = listar('SP_LISTAR_HISTORIAL_WEB')
         if identificador is not None:
             filas = [r for r in filas if r[1]==identificador]
-        return render_template('historial.html', filas=filas, identificador=identificador)
+        return render_template('historial.html', filas=filas, identificador=identificador, csrf=token())

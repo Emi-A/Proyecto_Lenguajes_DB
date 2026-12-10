@@ -7,6 +7,7 @@ from mantenimientos import registrar_rutas
 from agenda import registrar_agenda
 from citas import registrar_citas
 from reportes import registrar_reportes
+from persona2 import registrar_persona2
 import secrets
 
 
@@ -18,6 +19,7 @@ def crear_app(parametros):
     registrar_agenda(app)
     registrar_citas(app)
     registrar_reportes(app)
+    registrar_persona2(app)
 
     @app.route('/')
     def inicio():
@@ -25,10 +27,6 @@ def crear_app(parametros):
         servicios = listar('SP_LISTAR_SERVICIOS')
         estados = listar('SP_LISTAR_ESTADOS')
         return render_template('index.html', clientes=clientes, servicios=servicios, estados=estados)
-
-    @app.route('/estados')
-    def estados():
-        return render_template('listado.html', titulo='Estados de cita', columnas=['ID', 'Estado'], filas=listar('SP_LISTAR_ESTADOS'))
 
     @app.errorhandler(oracledb.Error)
     def error_oracle(error):
