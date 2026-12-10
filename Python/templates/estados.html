@@ -1,0 +1,41 @@
+{% extends 'base.html' %}{% block content %}
+<div class="eyebrow">FRESHSEAT / MANTENIMIENTOS</div>
+<h1>Estados de cita</h1>
+<section class="panel">
+<form method="post" action="{{ url_for('estado_guardar') }}">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<label>Nuevo estado <input name="nombre" maxlength="30" required>
+</label>
+<button class="btn primary">Registrar</button>
+</form>
+</section>
+<section class="panel">
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Estado</th>
+<th>Acciones</th>
+</tr>
+</thead>
+<tbody>{% for r in filas %}<tr>
+<td>{{ r[0] }}</td>
+<td>{{ r[1] }}</td>
+<td>{% if r[1] in base %}Estado del sistema{% else %}<form method="post" action="{{ url_for('estado_guardar') }}">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<input type="hidden" name="id" value="{{ r[0] }}">
+<input name="nombre" value="{{ r[1] }}" maxlength="30" required>
+<button class="btn small">Guardar</button>
+</form>
+<form method="post" action="{{ url_for('estado_eliminar', identificador=r[0]) }}" data-confirm="¿Eliminar este estado?">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<button class="btn small danger">Eliminar</button>
+</form>{% endif %}</td>
+</tr>{% endfor %}</tbody>
+</table>
+</div>
+</section>
+<p class="note">Los cuatro estados de la agenda se conservan. Los estados adicionales son de catálogo; no habilitan nuevas transiciones.</p>
+{% endblock %}
+
