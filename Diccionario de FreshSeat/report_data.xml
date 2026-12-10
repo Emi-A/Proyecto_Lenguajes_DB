@@ -1,16 +1,16 @@
 <?xml version = '1.0' encoding = 'UTF-8'?>
 <osdmAllTables:Tables xmlns:osdmAllTables="http://oracle.com/datamodeler/reports/tables">
-   <osdmAllTables:ReportCaption>All Tables Details</osdmAllTables:ReportCaption>
-   <osdmAllTables:CompanyName/>
+   <osdmAllTables:ReportCaption>Diccionario de Datos - FreshSeat</osdmAllTables:ReportCaption>
+   <osdmAllTables:CompanyName>FreshSeat - Grupo 1</osdmAllTables:CompanyName>
    <osdmAllTables:UsePageBreaks>true</osdmAllTables:UsePageBreaks>
    <osdmAllTables:DesignName>Sin título_1</osdmAllTables:DesignName>
-   <osdmAllTables:VersionDate>15.11.2026 09:44:25</osdmAllTables:VersionDate>
+   <osdmAllTables:VersionDate>10.12.2026 04:00:04</osdmAllTables:VersionDate>
    <osdmAllTables:ModelName>Relational_1</osdmAllTables:ModelName>
    <osdmAllTables:SubViewsCollection/>
    <osdmAllTables:TablesCollection>
       <osdmAllTables:TableDetails>
          <osdmAllTables:TableName>ADMIN.CITA</osdmAllTables:TableName>
-         <osdmAllTables:EncodedTableName>5F6C4A99-458E302F7558</osdmAllTables:EncodedTableName>
+         <osdmAllTables:EncodedTableName>4DC60F68-D206931FB56A</osdmAllTables:EncodedTableName>
          <osdmAllTables:DiagramSuffix>__dg_rm_1</osdmAllTables:DiagramSuffix>
          <osdmAllTables:FunctionalName/>
          <osdmAllTables:Abbreviation/>
@@ -290,7 +290,7 @@
       </osdmAllTables:TableDetails>
       <osdmAllTables:TableDetails>
          <osdmAllTables:TableName>ADMIN.CLIENTE</osdmAllTables:TableName>
-         <osdmAllTables:EncodedTableName>86E1F69E-DE8830B8C280</osdmAllTables:EncodedTableName>
+         <osdmAllTables:EncodedTableName>DA7F1F4B-4F40F3CE287F</osdmAllTables:EncodedTableName>
          <osdmAllTables:DiagramSuffix>__dg_rm_1</osdmAllTables:DiagramSuffix>
          <osdmAllTables:FunctionalName/>
          <osdmAllTables:Abbreviation/>
@@ -481,7 +481,7 @@
       </osdmAllTables:TableDetails>
       <osdmAllTables:TableDetails>
          <osdmAllTables:TableName>ADMIN.ESTADO_CITA</osdmAllTables:TableName>
-         <osdmAllTables:EncodedTableName>46F1FA3F-52C89B191C27</osdmAllTables:EncodedTableName>
+         <osdmAllTables:EncodedTableName>F6F2CEBC-1A5008C2C67B</osdmAllTables:EncodedTableName>
          <osdmAllTables:DiagramSuffix>__dg_rm_1</osdmAllTables:DiagramSuffix>
          <osdmAllTables:FunctionalName/>
          <osdmAllTables:Abbreviation/>
@@ -605,7 +605,7 @@
       </osdmAllTables:TableDetails>
       <osdmAllTables:TableDetails>
          <osdmAllTables:TableName>ADMIN.HISTORIAL_CITA</osdmAllTables:TableName>
-         <osdmAllTables:EncodedTableName>E0318B47-FBF69B925352</osdmAllTables:EncodedTableName>
+         <osdmAllTables:EncodedTableName>FECFCE3E-7058501E7ECE</osdmAllTables:EncodedTableName>
          <osdmAllTables:DiagramSuffix>__dg_rm_1</osdmAllTables:DiagramSuffix>
          <osdmAllTables:FunctionalName/>
          <osdmAllTables:Abbreviation/>
@@ -772,7 +772,7 @@
       </osdmAllTables:TableDetails>
       <osdmAllTables:TableDetails>
          <osdmAllTables:TableName>ADMIN.HORARIO_TRABAJADOR</osdmAllTables:TableName>
-         <osdmAllTables:EncodedTableName>35B925A8-D04E84EAD3AB</osdmAllTables:EncodedTableName>
+         <osdmAllTables:EncodedTableName>D20BFC77-AB72A76D2B84</osdmAllTables:EncodedTableName>
          <osdmAllTables:DiagramSuffix>__dg_rm_1</osdmAllTables:DiagramSuffix>
          <osdmAllTables:FunctionalName/>
          <osdmAllTables:Abbreviation/>
@@ -941,7 +941,7 @@
       </osdmAllTables:TableDetails>
       <osdmAllTables:TableDetails>
          <osdmAllTables:TableName>ADMIN.SERVICIO</osdmAllTables:TableName>
-         <osdmAllTables:EncodedTableName>077DCEC6-53A8369DCA51</osdmAllTables:EncodedTableName>
+         <osdmAllTables:EncodedTableName>0DD62A58-066FE0490B21</osdmAllTables:EncodedTableName>
          <osdmAllTables:DiagramSuffix>__dg_rm_1</osdmAllTables:DiagramSuffix>
          <osdmAllTables:FunctionalName/>
          <osdmAllTables:Abbreviation/>
@@ -1155,7 +1155,7 @@
       </osdmAllTables:TableDetails>
       <osdmAllTables:TableDetails>
          <osdmAllTables:TableName>ADMIN.TRABAJADOR</osdmAllTables:TableName>
-         <osdmAllTables:EncodedTableName>02E85EFF-E7BDAE337B24</osdmAllTables:EncodedTableName>
+         <osdmAllTables:EncodedTableName>B8718F3D-2FA2D7AE3C6C</osdmAllTables:EncodedTableName>
          <osdmAllTables:DiagramSuffix>__dg_rm_1</osdmAllTables:DiagramSuffix>
          <osdmAllTables:FunctionalName/>
          <osdmAllTables:Abbreviation/>
@@ -1356,7 +1356,7 @@
       </osdmAllTables:TableDetails>
       <osdmAllTables:TableDetails>
          <osdmAllTables:TableName>ADMIN.TRABAJADOR_SERVICIO</osdmAllTables:TableName>
-         <osdmAllTables:EncodedTableName>44A689C7-13E9F1E14579</osdmAllTables:EncodedTableName>
+         <osdmAllTables:EncodedTableName>440A4A56-1CA3C04C252B</osdmAllTables:EncodedTableName>
          <osdmAllTables:DiagramSuffix>__dg_rm_1</osdmAllTables:DiagramSuffix>
          <osdmAllTables:FunctionalName/>
          <osdmAllTables:Abbreviation/>
